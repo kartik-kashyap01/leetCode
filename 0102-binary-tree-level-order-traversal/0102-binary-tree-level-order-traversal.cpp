@@ -11,44 +11,40 @@
  */
 class Solution {
 public:
-    vector<vector<int>>fans;
-    vector<int> ans;
-    queue<TreeNode*> Q;
-    void lo(TreeNode* root){
-        if( root== nullptr){
-            return;
-        }
+    vector<vector<int>> levelOrder(TreeNode* root) {
+        
+        vector<vector<int>> ansf;
+        vector<int> ans ;
+        queue<TreeNode*> Q;
         Q.push(root);
         Q.push(nullptr);
+        if (root == nullptr) return ansf;
         while(!Q.empty()){
-            TreeNode* curr = Q.front();
+            TreeNode *curr = Q.front();
             Q.pop();
+
             if(curr== nullptr){
-                //
-                if(curr== nullptr){
-                    fans.push_back(ans);
-                    ans.clear();
-                }
-                if(!Q.empty()){
-                    Q.push(nullptr);
-                    
-                }
-                continue;
-            }
-            ans.push_back(curr->val);
 
-            if(curr->left != nullptr){
-                Q.push(curr->left);
+                ansf.push_back(ans);
+                ans.clear();
+                if(Q.empty()){
+                    break;
+                }
+               
+                Q.push(nullptr);
             }
-            if(curr->right != nullptr){
-                Q.push(curr->right);
+            else{
+                ans.push_back(curr->val);
+                if(curr->left != nullptr ){
+                    Q.push(curr->left);
+                }
+                if(curr->right != nullptr){
+                    Q.push(curr->right);
+                }
             }
+
         }
-    }
-
-    vector<vector<int>> levelOrder(TreeNode* root) {
-        lo(root);
-        return fans;
+        return ansf;
     }
 };
 
