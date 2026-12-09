@@ -11,27 +11,23 @@
  */
 class Solution {
 public:
-int pt(TreeNode* r){
-        if(r==nullptr){
-            return 0 ;
-        }
-        
-
-       int lh = pt(r->left);
-       int rh = pt(r->right);
-       int curr = max(lh,rh) +1;
-       return curr;
+// diamet , height
+   pair<int,int>dm(TreeNode* root){
+    if(root==nullptr){
+        return make_pair(0,0);
     }
+   pair<int,int> leftinfo = dm(root->left);
+   pair<int,int> rightinfo =dm(root->right);
 
+   
+   int md = leftinfo.second + rightinfo.second +1;
+   int maxd = max(md, max(leftinfo.first, rightinfo.first));
+   int maxh = max(leftinfo.second, rightinfo.second) +1;
+        return make_pair(maxd, maxh);
+
+   }
     int diameterOfBinaryTree(TreeNode* root) {
-        if(root== nullptr){
-            return 0;
-        }
-       int cr=  pt(root->left)+ pt(root->right);
-       int le=  diameterOfBinaryTree(root->left) ;
-       int re= diameterOfBinaryTree(root->right);
-       return max(cr,max(le,re)) ;
-
+     return dm(root).first -1 ;   
     }
 };
 
